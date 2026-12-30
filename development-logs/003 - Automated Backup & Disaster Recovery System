@@ -1,0 +1,73 @@
+# 003 - Automated Backup & Disaster Recovery System
+
+## Project Overview
+
+Designed and implemented an automated backup system to improve the security, reliability, and recoverability of the Captured Moments platform.
+
+## Technical Implementation
+
+- Configured GitHub Actions to automatically create weekly backups.
+- Created a separate private GitHub repository for backup storage.
+- Developed a Bash script to download monthly backups automatically.
+- Used macOS Keychain to securely store GitHub authentication credentials.
+- Configured macOS LaunchAgents to schedule monthly backups.
+- Organized backups into dated folders.
+- Tested backup execution and verified successful downloads.
+
+## Technologies & Skills
+
+GitHub Actions, GitHub, Bash, macOS Terminal, macOS Keychain, LaunchAgents, GitHub API, Automation, Backup Management, and Disaster Recovery.
+
+## Bash Script
+
+**File:** `captured-moments-monthly-backup.sh`
+
+```bash
+#!/bin/bash
+
+set -e
+
+REPO="Joshmend19/captured-moments-backups"
+
+BACKUP_ROOT="$HOME/Desktop/Captured Moments Backups/GitHub Monthly Backups"
+
+DATE=$(date +"%Y-%m-%d")
+
+TEMP_DIR=$(mktemp -d)
+
+# Retrieve GitHub token securely from macOS Keychain
+TOKEN=$(security find-generic-password \
+  -a "Joshmend19" \
+  -s "Captured Moments GitHub Backup" \
+  -w)
+
+echo "Starting Captured Moments monthly backup..."
+
+# Download backup from private GitHub repository
+curl -L \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Accept: application/vnd.github+json" \
+  "https://api.github.com/repos/$REPO/zipball/main" \
+  -o "$TEMP_DIR/backup.zip"
+
+# Create dated backup directory
+mkdir -p "$BACKUP_ROOT/$DATE"
+
+# Extract backup and overwrite existing files
+unzip -oq "$TEMP_DIR/backup.zip" \
+  -d "$BACKUP_ROOT/$DATE"
+
+# Remove temporary download files
+rm -rf "$TEMP_DIR"
+
+echo "Monthly backup completed!"
+echo "Saved in: $BACKUP_ROOT/$DATE"
+```
+
+## Project Goal
+
+Improve data protection, reduce the risk of losing project files, and establish a repeatable automated backup process.
+
+## Outcome
+
+Successfully implemented and tested weekly GitHub backups and automated monthly downloads to a local Mac backup directory.
