@@ -1,0 +1,77 @@
+# Development Log #002 – Authentication Modernisation
+
+**Project:** Captured Moments  
+**Development Area:** Backend Security & Authentication  
+**Status:** Implementation Completed – Functional Testing Passed
+
+---
+
+## Objective
+
+Modernise the authentication mechanism used by the Captured Moments automated gallery email processor.
+
+The objective was to replace reliance on legacy Supabase API key authentication with the newer Supabase secret API key authentication method, improving the security and management of scheduled server-to-server requests.
+
+## Technologies Used
+
+- Supabase Edge Functions
+- Supabase API Keys
+- Supabase Vault
+- Supabase PostgreSQL
+- Supabase Cron (`pg_cron`)
+- Supabase HTTP (`pg_net`)
+- TypeScript
+- Deno
+- EmailJS
+
+## Work Completed
+
+- Created a backup of the original `dynamic-processor` Edge Function before making changes.
+- Implemented Supabase's server-side authentication wrapper using `withSupabase({ auth: "secret" })`.
+- Replaced the manually initialised service-role client with the authenticated Supabase administrative client.
+- Migrated scheduled request authentication to the new Supabase secret API key.
+- Stored the Supabase project URL and secret API key securely in Supabase Vault.
+- Updated the Edge Function's JWT verification configuration to support the new authentication method.
+- Updated the existing Supabase Cron job to retrieve credentials securely from Vault.
+- Preserved the existing five-minute automated execution schedule.
+- Retained the existing EmailJS integration and gallery email processing functionality.
+- Successfully deployed the updated Edge Function.
+
+## Technical Skills Demonstrated
+
+- Backend authentication modernisation.
+- Secure API key management.
+- Cloud-based secret management.
+- Server-to-server authentication.
+- Supabase Edge Function development.
+- TypeScript and Deno development.
+- PostgreSQL scheduled job management.
+- API integration and troubleshooting.
+- Backend security configuration.
+- Cloud application maintenance and deployment.
+
+## Testing & Verification
+
+- Confirmed the new secret API key was stored in Supabase Vault.
+- Confirmed the updated Edge Function deployed without visible errors.
+- Confirmed the existing Cron job remained active with its original five-minute schedule.
+- Confirmed the gallery email processor successfully delivered a test email.
+- Confirmed all three test events were marked as processed.
+- Confirmed no failed emails were reported.
+- Confirmed the existing email-processing functionality remained operational.
+
+The direct HTTP response status code was not captured and remains an outstanding verification item.
+
+## Future Improvements
+
+- Capture and monitor HTTP response codes from scheduled function requests.
+- Improve email-processing reliability through individual recipient tracking.
+- Implement duplicate-email prevention and retry handling.
+- Improve event timezone handling in automated processing.
+- Review and periodically rotate privileged API credentials.
+- Expand automated backend security testing.
+- Improve monitoring and error reporting for scheduled processes.
+
+---
+
+*This entry documents the successful implementation and functional testing of the Captured Moments authentication modernisation, demonstrating practical experience in backend security, cloud infrastructure, API authentication and automated service management.*
