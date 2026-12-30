@@ -1,0 +1,16 @@
+### Automated Backup & Disaster Recovery System – Captured Moments
+
+Designed and implemented an automated backup system to improve the security, reliability, and recoverability of the Captured Moments platform.
+
+**Technical Implementation:**
+- Configured GitHub Actions to automatically create weekly backups of the website repository.
+- Created a separate private GitHub repository to securely store backup copies.
+- Developed a Bash script to automatically download monthly backups from GitHub.
+- Used macOS Keychain to securely store GitHub authentication credentials instead of hardcoding access tokens.
+- Configured macOS LaunchAgents to schedule monthly backups automatically.
+- Organized backups into dated folders for easier tracking and recovery.
+- Tested backup execution, verified successful downloads, and corrected file-overwrite and directory-handling issues.
+
+**Technologies & Skills:** GitHub Actions, GitHub, Bash, macOS Terminal, macOS Keychain, LaunchAgents, Automation, Backup Management, Security, and Disaster Recovery Planning.
+
+**Project Goal:** Improve data protection, reduce the risk of losing project files, and establish a repeatable automated backup process.
