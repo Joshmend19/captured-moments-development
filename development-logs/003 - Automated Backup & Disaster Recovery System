@@ -1,22 +1,41 @@
-# 003 - Automated Backup & Disaster Recovery System
+# Development Log #003 – Automated Backup & Disaster Recovery System
 
-## Project Overview
+**Project:** Captured Moments
 
-Designed and implemented an automated backup system to improve the security, reliability, and recoverability of the Captured Moments platform.
+**Development Area:** Backup Automation & Data Protection
 
-## Technical Implementation
+**Status:** Implementation Completed – Backup Testing Successful
 
-- Configured GitHub Actions to automatically create weekly backups.
-- Created a separate private GitHub repository for backup storage.
-- Developed a Bash script to download monthly backups automatically.
-- Used macOS Keychain to securely store GitHub authentication credentials.
-- Configured macOS LaunchAgents to schedule monthly backups.
-- Organized backups into dated folders.
-- Tested backup execution and verified successful downloads.
+---
 
-## Technologies & Skills
+## Objective
 
-GitHub Actions, GitHub, Bash, macOS Terminal, macOS Keychain, LaunchAgents, GitHub API, Automation, Backup Management, and Disaster Recovery.
+Develop an automated backup system to improve the security, reliability, and recoverability of the Captured Moments platform.
+
+The objective was to establish a backup process that automatically stores weekly copies of the website repository in a separate private GitHub repository and downloads monthly copies to a local Mac backup directory.
+
+## Technologies Used
+
+- GitHub Actions
+- GitHub
+- Bash Scripting
+- macOS Terminal
+- macOS Keychain
+- macOS LaunchAgents
+- GitHub API
+- ZIP / Unzip
+
+## Work Completed
+
+- Created a separate private GitHub repository for storing backups.
+- Configured GitHub Actions to automatically perform weekly repository backups.
+- Developed a Bash script to download backups from the private GitHub repository.
+- Implemented secure GitHub token retrieval using macOS Keychain.
+- Configured macOS LaunchAgents to schedule monthly backups automatically.
+- Implemented date-based backup folder organization.
+- Configured automatic file overwriting to prevent extraction interruptions.
+- Tested the backup process and verified successful downloads.
+- Confirmed that weekly GitHub backups and monthly local backups were functioning successfully.
 
 ## Bash Script
 
@@ -64,10 +83,13 @@ echo "Monthly backup completed!"
 echo "Saved in: $BACKUP_ROOT/$DATE"
 ```
 
-## Project Goal
+## Backup Schedule
 
-Improve data protection, reduce the risk of losing project files, and establish a repeatable automated backup process.
+- **Weekly:** GitHub Actions automatically backs up the Captured Moments repository.
+- **Monthly:** macOS LaunchAgents automatically downloads the private repository backup on the first day of each month at 3:28 AM.
 
 ## Outcome
 
-Successfully implemented and tested weekly GitHub backups and automated monthly downloads to a local Mac backup directory.
+Successfully implemented and tested an automated backup system using GitHub Actions and macOS scripting.
+
+The system provides an additional layer of data protection by maintaining separate remote and local backup copies of the Captured Moments project.
