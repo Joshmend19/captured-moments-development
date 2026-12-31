@@ -220,3 +220,26 @@ Improve photograph privacy and prevent unauthorized access while maintaining a s
 **Additional design requirement:** Temporary pairing codes will use a separate mechanism from persistent device authorization records.
 
 **Status:** Database design in progress. No tables or policies created.
+### Edge Function Assessment
+
+**Existing deployed functions:**
+- `dynamic-processor`
+
+**Existing functionality:** Automatic post-event gallery email processing.
+
+**Decision:** Preserve the existing function without modification.
+
+**Proposed addition:**
+- `tv-authorizer`
+
+**Purpose:**
+- Temporary TV pairing.
+- Organizer authentication verification.
+- Event ownership verification.
+- Device authorization.
+- Session expiry.
+- Device revocation.
+
+**Architectural principle:** Keep TV authorization separate from the existing email-processing function.
+
+**Status:** Proposed architecture only. No Edge Functions deployed or modified.
