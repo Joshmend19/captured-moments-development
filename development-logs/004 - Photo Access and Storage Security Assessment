@@ -256,3 +256,28 @@ The platform uses email/password authentication with email confirmation enabled.
 Email confirmation provides an additional account-verification step. TV authorization will still require an authenticated session and independent event ownership verification.
 
 **Status:** Configuration inspected. No settings changed.
+### Supabase Session Configuration Assessment
+
+**Settings inspected:**
+
+| Setting | Current configuration |
+|---|---|
+| Single session per user | OFF |
+| Time-box user sessions | 0 — Never |
+| Inactivity timeout | 0 — Never |
+| Access token expiry | 3,600 seconds |
+| Refresh token protection | ON |
+| Refresh token reuse interval | 10 seconds |
+
+**Assessment:**
+- Multiple simultaneous organizer sessions are permitted.
+- No global session time limit is configured.
+- No global inactivity timeout is configured.
+- Access tokens expire after one hour and can be refreshed.
+- Refresh token reuse detection is enabled.
+
+**Decision:** Retain existing global session settings during the TV authorization development phase.
+
+**Reason:** TV devices will have independent, event-specific authorization with a maximum lifetime of 24 hours.
+
+**Production changes:** None. Configuration inspected only.
