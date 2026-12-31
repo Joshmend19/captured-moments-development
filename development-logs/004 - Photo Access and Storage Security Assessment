@@ -209,3 +209,14 @@ Improve photograph privacy and prevent unauthorized access while maintaining a s
 **Status:** Database design proposed. Existing database not modified.
 
 **Next action:** Verify whether a `tv_devices` table already exists before preparing the database implementation.
+### Database Assessment — TV Device Authorization
+
+**Finding:** No existing `tv_devices` table was found.
+
+**Decision:** A new device-authorization table will be required.
+
+**Proposed structure:** UUID device ID, event reference, organizer reference, device name, hashed authorization credential, expiration timestamp, revocation timestamp and creation timestamp.
+
+**Additional design requirement:** Temporary pairing codes will use a separate mechanism from persistent device authorization records.
+
+**Status:** Database design in progress. No tables or policies created.
