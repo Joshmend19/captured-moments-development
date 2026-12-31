@@ -386,3 +386,29 @@ Email confirmation provides an additional account-verification step. TV authoriz
 **Status:** Approved — implementation pending.
 
 **Production changes:** None. This is an architectural decision only.
+## Technical Decision 006 — Device Limit
+
+**Decision:** Maximum 10 simultaneously authorised TVs per event.
+
+**Requirements:**
+- Enforce the limit on the backend.
+- Expired and revoked devices do not count.
+- Prevent concurrent pairing requests from bypassing the limit.
+- Allow individual and bulk disconnection.
+
+**Status:** Approved — implementation pending.
+
+## Technical Decision 007 — Device Naming
+
+**Decision:** Organisers can rename authorised TV devices.
+
+**Requirements:**
+- Generate an automatic default name.
+- Allow organisers to customise names.
+- Display names in Connected Devices.
+- Save names against individual device records.
+- Renaming must not affect device authorisation.
+
+**Status:** Approved — implementation pending.
+
+**Production changes:** None. Both decisions are architectural requirements only.
