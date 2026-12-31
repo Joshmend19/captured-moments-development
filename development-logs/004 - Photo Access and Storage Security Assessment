@@ -454,3 +454,20 @@ Email confirmation provides an additional account-verification step. TV authoriz
 **Status:** Architecture approved. Database implementation pending.
 
 **Production changes:** None.
+### Database Implementation — Initial Tables
+
+**Completed work:**
+- Created `tv_devices`.
+- Created `tv_device_credentials`.
+- Created `tv_pairing_codes`.
+- Added foreign-key relationships and constraints.
+- Added database indexes.
+- Enabled Row Level Security on all three tables.
+- Revoked direct access from public browser roles.
+- Granted access to the trusted backend service role.
+
+**Execution result:** SQL completed successfully.
+
+**Status:** Tables created. Independent verification pending.
+
+**Next milestone:** Verify table structure and security configuration.
