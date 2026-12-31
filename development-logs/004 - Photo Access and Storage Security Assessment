@@ -298,3 +298,24 @@ Email confirmation provides an additional account-verification step. TV authoriz
 **Implementation status:** Design approved. Not implemented.
 
 **Production impact:** None.
+### Technical Decision 004 — Connected Devices Management
+
+**Decision:** Add a Connected Devices section to the event-management dashboard.
+
+**Approved requirements:**
+- Display all authorized TVs for an event.
+- Show device names and connection status.
+- Display authorization and expiry information.
+- Display last activity.
+- Allow individual device revocation.
+- Allow organizers to disconnect all devices.
+
+**Database architecture refinement:**
+- `tv_devices`: Authorized device records.
+- `tv_pairing_codes`: Temporary device-pairing records.
+
+**Security requirement:** Device credentials must not be exposed through ordinary dashboard queries.
+
+**Implementation status:** Design approved. Not implemented.
+
+**Production impact:** None.
