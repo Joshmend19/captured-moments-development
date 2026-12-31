@@ -370,3 +370,19 @@ Email confirmation provides an additional account-verification step. TV authoriz
 **Status:** Design approved. Not implemented.
 
 **Production impact:** None.
+### Technical Decision 006 — Maximum TV Devices
+
+**Decision:** Limit each event to a maximum of 10 simultaneously authorised TV devices.
+
+**Reason:** Provides sufficient flexibility for multiple-screen events while limiting initial complexity and potential misuse.
+
+**Implementation requirements:**
+- Enforce the limit on the backend.
+- Count only currently valid, authorised devices.
+- Expired and revoked devices must not count towards the limit.
+- Prevent simultaneous pairing requests from bypassing the limit.
+- Allow the organiser to revoke individual devices or all devices.
+
+**Status:** Approved — implementation pending.
+
+**Production changes:** None. This is an architectural decision only.
