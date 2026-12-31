@@ -190,3 +190,22 @@ Improve photograph privacy and prevent unauthorized access while maintaining a s
 **Implementation status:** Approved design requirement. Not yet implemented.
 
 **Production impact:** None.
+### Proposed Database Component — TV Device Authorization
+
+**Proposed table:** `tv_devices`
+
+**Purpose:** Maintain records of authorized television and display devices.
+
+**Proposed fields:**
+- Unique device ID.
+- Associated event ID.
+- Organizer owner ID.
+- Device name.
+- Hashed authorization token.
+- Session expiry.
+- Revocation timestamp.
+- Creation timestamp.
+
+**Status:** Database design proposed. Existing database not modified.
+
+**Next action:** Verify whether a `tv_devices` table already exists before preparing the database implementation.
