@@ -412,3 +412,29 @@ Email confirmation provides an additional account-verification step. TV authoriz
 **Status:** Approved — implementation pending.
 
 **Production changes:** None. Both decisions are architectural requirements only.
+### Database Architecture — Proposed Design
+
+**Objective:** Introduce secure, organiser-authorised TV device management without disrupting existing platform infrastructure.
+
+**Three proposed tables:**
+
+1. `tv_devices` — device registration and management.
+2. `tv_device_credentials` — securely stored device credential hashes.
+3. `tv_pairing_codes` — temporary authorisation requests.
+
+**Agreed requirements:**
+- Maximum 10 authorised TVs per event.
+- Customisable device names.
+- Five-minute pairing request expiry.
+- Maximum 24-hour device authorisation, subject to event end.
+- Individual and bulk revocation.
+- Backend-enforced organiser ownership.
+- Private device credentials.
+- Atomic pairing and device-limit enforcement.
+- Automatic removal of associated records when an event is deleted.
+
+**Implementation approach:** A dedicated `tv-authorizer` Supabase Edge Function will handle pairing, validation, device listing, renaming and revocation.
+
+**Status:** Proposed architecture documented. Awaiting approval before SQL implementation.
+
+**Production changes:** None.
