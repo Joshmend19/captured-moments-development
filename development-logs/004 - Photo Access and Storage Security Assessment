@@ -243,3 +243,16 @@ Improve photograph privacy and prevent unauthorized access while maintaining a s
 **Architectural principle:** Keep TV authorization separate from the existing email-processing function.
 
 **Status:** Proposed architecture only. No Edge Functions deployed or modified.
+### Supabase Authentication Configuration
+
+**Settings inspected:**
+- Email authentication provider: Enabled.
+- Confirm email: Enabled.
+
+**Assessment:**
+The platform uses email/password authentication with email confirmation enabled.
+
+**Security implication:**
+Email confirmation provides an additional account-verification step. TV authorization will still require an authenticated session and independent event ownership verification.
+
+**Status:** Configuration inspected. No settings changed.
