@@ -438,3 +438,19 @@ Email confirmation provides an additional account-verification step. TV authoriz
 **Status:** Proposed architecture documented. Awaiting approval before SQL implementation.
 
 **Production changes:** None.
+### Technical Decision 008 — Database Architecture Approval
+
+**Decision:** Approved the proposed three-table database architecture for secure TV device pairing and management.
+
+**Tables approved:**
+1. `tv_devices`
+2. `tv_device_credentials`
+3. `tv_pairing_codes`
+
+**Security requirements:** RLS enabled, no direct browser access, hashed credentials, verified organiser ownership, single-use pairing requests and backend-enforced device limits.
+
+**Implementation:** To be completed in controlled stages, with database verification before proceeding to Edge Function development.
+
+**Status:** Architecture approved. Database implementation pending.
+
+**Production changes:** None.
