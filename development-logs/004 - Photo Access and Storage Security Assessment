@@ -149,3 +149,28 @@ Improve photograph privacy and prevent unauthorized access while maintaining a s
 **Architectural decision:** Retain existing Supabase Auth and extend it with a separate TV device authorization mechanism.
 
 **Implementation status:** Assessment completed. No production changes made.
+### Additional Assessment — Event Management and TV Integration
+
+**File reviewed:** Event management JavaScript.
+
+**Existing functionality confirmed:**
+- Event information retrieval.
+- Event-specific guest upload QR generation.
+- TV display URL generation.
+- Gallery, RSVP and guestbook links.
+- Event statistics.
+- QR code download and guest-link copying.
+
+**Security observations:**
+- Event retrieval currently relies on database RLS rather than an explicit page-level authentication check.
+- TV links currently contain event codes and do not implement device authorization.
+- Guest upload and TV access currently use separate URLs but do not have separate security mechanisms.
+
+**Proposed improvements:**
+- Add explicit organizer session verification to protected management pages.
+- Introduce a separate TV pairing QR code.
+- Implement server-side event ownership verification.
+- Issue limited, expiring and revocable TV authorization sessions.
+- Preserve public guest-upload functionality.
+
+**Status:** Existing implementation assessed. No production changes made.
