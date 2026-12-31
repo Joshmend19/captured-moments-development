@@ -319,3 +319,40 @@ Email confirmation provides an additional account-verification step. TV authoriz
 **Implementation status:** Design approved. Not implemented.
 
 **Production impact:** None.
+### Database Architecture — TV Authorization Specification v1.0
+
+**Completed assessment and design work:**
+
+- Inspected existing Supabase authentication.
+- Inspected organizer dashboard session verification.
+- Inspected event-management integration.
+- Confirmed email authentication and email confirmation settings.
+- Reviewed Supabase session configuration.
+- Confirmed `dynamic-processor` is the only existing Edge Function.
+- Confirmed no existing `tv_devices` table.
+
+**Proposed database components:**
+
+1. `tv_devices` — authorized device information.
+2. `tv_device_credentials` — hashed device credentials.
+3. `tv_pairing_codes` — temporary pairing requests.
+
+**Approved requirements:**
+- Multiple TVs per event.
+- QR-based organizer authorization.
+- Maximum 24-hour TV authorization.
+- Event-specific access.
+- Individual and bulk device revocation.
+- Connected Devices dashboard section.
+
+**Security requirements documented:**
+- RLS on all new tables.
+- No direct public access to device credentials.
+- Backend verification of organizer identity and event ownership.
+- Single-use temporary pairing.
+- Server-enforced expiry and revocation.
+- Secure photo retrieval.
+
+**Current status:** Database architecture drafted. SQL not executed. No production changes made.
+
+**Next milestone:** Finalize remaining database and credential-management decisions, then prepare SQL for review and controlled implementation.
