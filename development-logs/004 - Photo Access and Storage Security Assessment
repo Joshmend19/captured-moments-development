@@ -174,3 +174,19 @@ Improve photograph privacy and prevent unauthorized access while maintaining a s
 - Preserve public guest-upload functionality.
 
 **Status:** Existing implementation assessed. No production changes made.
+### Technical Decision 002 — TV Session Duration
+
+**Decision:** Authorized TV sessions will remain valid for the duration of the event, subject to a maximum lifetime of 24 hours.
+
+**Requirements:**
+- Maximum session lifetime of 24 hours.
+- Event-specific authorization.
+- Immediate organizer-controlled revocation.
+- Backend-enforced expiration.
+- Reauthorization required after expiration or revocation.
+
+**Reason:** Balance event-display convenience with appropriate photograph privacy and access control.
+
+**Implementation status:** Approved design requirement. Not yet implemented.
+
+**Production impact:** None.
