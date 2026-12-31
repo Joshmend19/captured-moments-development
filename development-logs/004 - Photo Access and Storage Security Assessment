@@ -59,3 +59,19 @@ Changing the public bucket or database policies without implementing replacement
 **Next milestone:** Design a secure photo-access architecture covering guest uploads, public TV display and restricted gallery access.
 
 Design and test the replacement photo-access architecture before modifying production permissions.
+**Additional security requirement: TV display authentication**
+
+**Decision:** The TV display should no longer be publicly accessible to anyone possessing its URL.
+
+**New requirement:** Only an authenticated organizer with ownership of the relevant event should be able to access its TV display.
+
+**Technical considerations:**
+- Verify organizer identity through Supabase Auth.
+- Verify event ownership before granting TV access.
+- Ensure photo retrieval respects event-level permissions.
+- Investigate secure persistent device sessions.
+- Preserve automatic slideshow updates and guest-upload functionality.
+
+**Status:** Requirement documented. Implementation pending architectural design and testing.
+
+**Production impact:** None. No existing authentication, storage or database settings changed.
