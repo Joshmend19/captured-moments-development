@@ -1,0 +1,48 @@
+# Development Log 004 – Photo Access and Storage Security Assessment
+
+**Project:** Captured Moments  
+**Category:** Security, Infrastructure and Application Architecture  
+**Status:** Assessment completed – implementation pending
+
+### 1. Objective
+
+Assess the existing photo upload, storage, retrieval and TV slideshow architecture before implementing improved photo privacy and access controls.
+
+### 2. Files inspected
+
+- TV display HTML
+- `app.js`
+- `gallery.js` (previously inspected)
+
+### 3. Findings
+
+- Guest photographs are uploaded directly to Supabase Storage.
+- Photographs are stored in the public `photos` bucket.
+- Public image URLs are generated and saved in the database.
+- The TV retrieves photographs directly from the `photos` table.
+- Supabase Realtime detects new photo submissions.
+- The slideshow automatically cycles every five seconds.
+- The gallery retrieves photographs using the event ID.
+- Guest uploads currently rely on frontend checks and database/storage policies.
+
+### 4. Planned improvements
+
+1. Introduce private photo storage.
+2. Implement controlled photo-upload permissions.
+3. Implement secure photo retrieval.
+4. Preserve TV slideshow functionality.
+5. Implement controlled gallery access.
+6. Improve handling of failed uploads and orphaned files.
+7. Test organizer, guest and TV access independently.
+
+### 5. Actual changes
+
+No production code, database policies or storage settings were modified during this assessment.
+
+### 6. Technical risks
+
+Changing the public bucket or database policies without implementing replacement access mechanisms could interrupt uploads, galleries and TV displays.
+
+### 7. Next milestone
+
+Design and test the replacement photo-access architecture before modifying production permissions.
