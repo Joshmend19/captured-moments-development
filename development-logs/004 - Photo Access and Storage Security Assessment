@@ -44,5 +44,18 @@ No production code, database policies or storage settings were modified during t
 Changing the public bucket or database policies without implementing replacement access mechanisms could interrupt uploads, galleries and TV displays.
 
 ### 7. Next milestone
+**Additional test completed: Public TV display access**
+
+**Test:** Opened the TV display link in a separate browser without logging into an organizer account.
+
+**Result:** Successful. The TV display loads without organizer authentication.
+
+**Finding:** The existing TV display relies on public access to event information and photographs.
+
+**Technical implication:** Any future storage-security changes must preserve unauthenticated TV display functionality while preventing unauthorized access to private event galleries.
+
+**Status:** Assessment completed. No production code, database policies or storage settings changed.
+
+**Next milestone:** Design a secure photo-access architecture covering guest uploads, public TV display and restricted gallery access.
 
 Design and test the replacement photo-access architecture before modifying production permissions.
