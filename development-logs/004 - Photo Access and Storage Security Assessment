@@ -73,5 +73,26 @@ Design and test the replacement photo-access architecture before modifying produ
 - Preserve automatic slideshow updates and guest-upload functionality.
 
 **Status:** Requirement documented. Implementation pending architectural design and testing.
+### Technical Decision 001 — Secure TV Authorization
+
+**Decision:** Adopt organizer-authorized TV access using QR-code device pairing.
+
+**Approved design direction:**
+- Organizer authenticates using their existing Supabase account.
+- TV displays a temporary authorization QR code.
+- Organizer scans and approves the TV from an authenticated device.
+- Backend verifies event ownership before authorizing access.
+- TV receives event-specific, limited access to photographs.
+- Authorization expires and can be revoked by the organizer.
+
+**Reason for decision:**
+
+Improve photograph privacy and prevent unauthorized access while maintaining a straightforward event-display experience.
+
+**Implementation status:** Approved design direction. Not yet implemented.
+
+**Production changes:** None.
+
+**Next milestone:** Document the complete authentication, device-pairing and secure photo-access architecture before implementation.
 
 **Production impact:** None. No existing authentication, storage or database settings changed.
