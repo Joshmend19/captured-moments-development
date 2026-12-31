@@ -356,3 +356,17 @@ Email confirmation provides an additional account-verification step. TV authoriz
 **Current status:** Database architecture drafted. SQL not executed. No production changes made.
 
 **Next milestone:** Finalize remaining database and credential-management decisions, then prepare SQL for review and controlled implementation.
+### Technical Decision 005 — Custom Device Names
+
+**Decision:** Organizers can rename authorized TV devices.
+
+**Requirements:**
+- Automatically assign a default device name.
+- Allow organizers to edit device names.
+- Display custom names in Connected Devices.
+- Restrict renaming to the event owner.
+- Store names in `tv_devices.device_name`.
+
+**Status:** Design approved. Not implemented.
+
+**Production impact:** None.
