@@ -281,3 +281,20 @@ Email confirmation provides an additional account-verification step. TV authoriz
 **Reason:** TV devices will have independent, event-specific authorization with a maximum lifetime of 24 hours.
 
 **Production changes:** None. Configuration inspected only.
+### Technical Decision 003 — Multiple TV Devices
+
+**Decision:** Allow multiple television and display devices to be authorized for the same event.
+
+**Requirements:**
+- Multiple simultaneous authorized devices.
+- Independent device authorization records.
+- Individual device revocation.
+- Independent session expiry.
+- Event-specific photo permissions.
+- Automatic updates across connected displays.
+
+**Reason:** Support events with multiple display screens without compromising event-level access control.
+
+**Implementation status:** Design approved. Not implemented.
+
+**Production impact:** None.
